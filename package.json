@@ -25,18 +25,17 @@
         "schema": "node external/scripts/schema.js"
     },
     "dependencies": {
-        "archiver": "^8.0.0",
         "chokidar": "^5.0.0",
         "comment-json": "^5.0.0",
         "glob": "^15.0.5",
-        "minimatch": "^11.0.13"
+        "minimatch": "^11.0.13",
+        "yazl": "^3.3.1"
     },
     "devDependencies": {
-        "@types/archiver": "^8.0.0",
         "@types/node": "^25.6.0",
+        "@types/yazl": "^3.3.1",
         "oxfmt": "^0.83.0",
         "oxlint": "^1.63.0",
         "typescript": "^7.0.2"
     }
 }
-

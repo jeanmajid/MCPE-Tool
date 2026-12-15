@@ -23,7 +23,7 @@
 
 import fs from "node:fs";
 
-import type { Archiver, ZipArchive } from "archiver";
+import type { ZipFile } from "yazl";
 
 import { Command } from "../core/cli/command.js";
 import { ConfigManager } from "../core/config/configManager.js";
@@ -82,7 +82,7 @@ Command.command("build")
 
         const { glob } = await import("glob");
         //const { glob } = await import("node:fs");
-        const { ZipArchive } = await import("archiver");
+        const { ZipFile } = await import("yazl");
 
         fs.mkdirSync("dist", { recursive: true });
 
@@ -113,7 +113,7 @@ Command.command("build")
                 return { filePath: bpFiles[index], outputPath: file };
             });
 
-            const bpBuffer: Buffer = await zipFiles(paths, ZipArchive);
+            const bpBuffer: Buffer = await zipFiles(paths, ZipFile);
             fs.writeFileSync(`./dist/${config.name}BP.mcpack`, bpBuffer);
         }
 
@@ -131,7 +131,7 @@ Command.command("build")
                 return { filePath: rpFiles[index], outputPath: file };
             });
 
-            const rpBuffer: Buffer = await zipFiles(paths, ZipArchive);
+            const rpBuffer: Buffer = await zipFiles(paths, ZipFile);
             fs.writeFileSync(`./dist/${config.name}RP.mcpack`, rpBuffer);
         }
 
@@ -145,26 +145,27 @@ Command.command("build")
                 return { filePath: file, outputPath: file.slice(7) };
             });
 
-            const addonBuffer: Buffer = await zipFiles(paths, ZipArchive);
+            const addonBuffer: Buffer = await zipFiles(paths, ZipFile);
             fs.writeFileSync(`./dist/${config.name}.mcaddon`, addonBuffer);
         }
 
         watcher.stopWatching();
     });
 
-function zipFiles(files: FileMapping[], Archive: typeof ZipArchive): Promise<Buffer> {
+function zipFiles(files: FileMapping[], Zip: typeof ZipFile): Promise<Buffer> {
     return new Promise((resolve, reject) => {
-        const archive: Archiver = new Archive({ zlib: { level: 9 } });
+        const zip = new Zip();
         const buffers: Buffer[] = [];
 
-        archive.on("data", (data: Buffer) => buffers.push(data));
-        archive.on("end", () => resolve(Buffer.concat(buffers)));
-        archive.on("error", (err: Error) => reject(err));
+        zip.outputStream.on("data", (data: Buffer) => buffers.push(data));
+        zip.outputStream.on("end", () => resolve(Buffer.concat(buffers)));
+        zip.on("error", (err: Error) => reject(err));
+        zip.outputStream.on("error", (err: Error) => reject(err));
 
         for (const { filePath, outputPath } of files) {
-            archive.file(filePath, { name: outputPath });
+            zip.addFile(filePath, outputPath, { compressionLevel: 9 });
         }
 
-        archive.finalize();
+        zip.end();
     });
 }
