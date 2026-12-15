@@ -1,3 +1,7 @@
+# 1.0.17
+
+- Hotfix: Update dependencies that had cve's
+
 # 1.0.16
 
 - Hotfix: Push .vscode as its used
