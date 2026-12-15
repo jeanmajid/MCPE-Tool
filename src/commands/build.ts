@@ -21,10 +21,9 @@
  * along with MC Tool. If not, see <https://www.gnu.org/licenses/>.
  */
 
-
 import fs from "node:fs";
 
-import type { Archiver } from "archiver";
+import type { Archiver, ZipArchive } from "archiver";
 
 import { Command } from "../core/cli/command.js";
 import { ConfigManager } from "../core/config/configManager.js";
@@ -83,7 +82,7 @@ Command.command("build")
 
         const { glob } = await import("glob");
         //const { glob } = await import("node:fs");
-        const { default: archiver } = await import("archiver");
+        const { ZipArchive } = await import("archiver");
 
         fs.mkdirSync("dist", { recursive: true });
 
@@ -114,7 +113,7 @@ Command.command("build")
                 return { filePath: bpFiles[index], outputPath: file };
             });
 
-            const bpBuffer: Buffer = await zipFiles(paths, archiver);
+            const bpBuffer: Buffer = await zipFiles(paths, ZipArchive);
             fs.writeFileSync(`./dist/${config.name}BP.mcpack`, bpBuffer);
         }
 
@@ -132,7 +131,7 @@ Command.command("build")
                 return { filePath: rpFiles[index], outputPath: file };
             });
 
-            const rpBuffer: Buffer = await zipFiles(paths, archiver);
+            const rpBuffer: Buffer = await zipFiles(paths, ZipArchive);
             fs.writeFileSync(`./dist/${config.name}RP.mcpack`, rpBuffer);
         }
 
@@ -146,16 +145,16 @@ Command.command("build")
                 return { filePath: file, outputPath: file.slice(7) };
             });
 
-            const addonBuffer: Buffer = await zipFiles(paths, archiver);
+            const addonBuffer: Buffer = await zipFiles(paths, ZipArchive);
             fs.writeFileSync(`./dist/${config.name}.mcaddon`, addonBuffer);
         }
 
         watcher.stopWatching();
     });
 
-function zipFiles(files: FileMapping[], archiver: typeof import("archiver")): Promise<Buffer> {
+function zipFiles(files: FileMapping[], Archive: typeof ZipArchive): Promise<Buffer> {
     return new Promise((resolve, reject) => {
-        const archive: Archiver = archiver("zip", { zlib: { level: 9 } });
+        const archive: Archiver = new Archive({ zlib: { level: 9 } });
         const buffers: Buffer[] = [];
 
         archive.on("data", (data: Buffer) => buffers.push(data));
