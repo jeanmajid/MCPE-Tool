@@ -1,3 +1,7 @@
+# 1.0.18
+
+- Hotfix: Switch out dependency that had a cve
+
 # 1.0.17
 
 - Hotfix: Update dependencies that had cve's
