@@ -1,42 +1,41 @@
 {
-    "name": "@jeanmajid/mcpe-tool",
-    "version": "1.0.16",
-    "description": "command line tool for Minecraft Bedrock Edition addon development",
-    "keywords": [],
-    "license": "LGPL-3.0-or-later",
-    "author": "",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/jeanmajid/MCPE-Tool.git"
-    },
-    "bin": {
-        "mc": "dist/main.js"
-    },
-    "type": "module",
-    "main": "dist/core/api/index.js",
-    "scripts": {
-        "build": "tsc",
-        "dev": "tsc --watch",
-        "start": "node dist/main.js",
-        "link": "npm link",
-        "build:link": "npm run build && npm link",
-        "lint": "oxlint",
-        "lint:fix": "oxlint --fix",
-        "schema": "node external/scripts/schema.js"
-    },
-    "dependencies": {
-        "archiver": "^7.0.1",
-        "chokidar": "^5.0.0",
-        "comment-json": "^5.0.0",
-        "glob": "^13.0.6",
-        "minimatch": "^10.2.5"
-    },
-    "devDependencies": {
-        "@types/archiver": "^7.0.0",
-        "@types/node": "^25.6.0",
-        "oxfmt": "^0.48.0",
-        "oxlint": "^1.63.0",
-        "typescript": "^6.0.3"
-    }
+  "name": "@jeanmajid/mcpe-tool",
+  "version": "1.0.16",
+  "description": "command line tool for Minecraft Bedrock Edition addon development",
+  "keywords": [],
+  "license": "LGPL-3.0-or-later",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeanmajid/MCPE-Tool.git"
+  },
+  "bin": {
+    "mc": "dist/main.js"
+  },
+  "type": "module",
+  "main": "dist/core/api/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/main.js",
+    "link": "npm link",
+    "build:link": "npm run build && npm link",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "schema": "node external/scripts/schema.js"
+  },
+  "dependencies": {
+    "archiver": "^8.0.0",
+    "chokidar": "^5.0.0",
+    "comment-json": "^5.0.0",
+    "glob": "^15.0.5",
+    "minimatch": "^11.0.13"
+  },
+  "devDependencies": {
+    "@types/archiver": "^8.0.0",
+    "@types/node": "^25.6.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.63.0",
+    "typescript": "^6.0.3"
+  }
 }
-
