@@ -34,6 +34,8 @@ export class FileHandler {
     private sourceDir: string;
     private transportBP: Transport;
     private transportRP: Transport;
+    public loggingEnabled: boolean = false;
+    public logginDisabledFilesMoved: number = 0;
 
     public constructor(sourceDir: string, transportBP: Transport, transportRP: Transport) {
         this.sourceDir = sourceDir;
@@ -66,7 +68,11 @@ export class FileHandler {
     ): Promise<void> {
         try {
             await operation();
-            Logger.success(successMessage);
+            if (this.loggingEnabled) {
+                Logger.success(successMessage);
+            } else {
+                ++this.logginDisabledFilesMoved;
+            }
         } catch (err) {
             Logger.error(`${errorMessage} | ${err}`);
         }

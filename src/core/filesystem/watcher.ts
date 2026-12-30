@@ -24,7 +24,7 @@
 import fs from "node:fs";
 
 import chokidar, { FSWatcher } from "chokidar";
-import { minimatch } from "minimatch";
+import { Minimatch } from "minimatch";
 
 import { ConfigManager } from "../config/configManager.js";
 import { DEBUG } from "../constants/dev.js";
@@ -71,10 +71,9 @@ export class Watcher {
 
         const config = ConfigManager.readConfig();
 
+        const matchers = IGNORE_PATHS.map((p) => new Minimatch(p, { dot: true }));
         this.watcher = chokidar.watch(watchFolders, {
-            ignored: (filePath: string) => {
-                return IGNORE_PATHS.some((pattern) => minimatch(filePath, pattern, { dot: true }));
-            },
+            ignored: (filePath) => matchers.some((m) => m.match(filePath)),
             awaitWriteFinish: config.awaitWriteFinish ?? false,
         });
 
@@ -101,9 +100,13 @@ export class Watcher {
             .on("add", (filePath: string) => handleFileEvent(filePath, "add"))
             .on("change", (filePath: string) => handleFileEvent(filePath, "change"))
             .on("unlink", (filePath: string) => handleFileEvent(filePath, "unlink"))
-            .on("error", (error: unknown) => console.error(`Watcher error: ${error}`));
-
-        Logger.info("Watching for file changes...");
+            .on("error", (error: unknown) => console.error(`Watcher error: ${error}`))
+            .once("ready", () => {
+                Logger.info(
+                    `Synced ${this.fileHandler.logginDisabledFilesMoved} files. Watching for file changes...`
+                );
+                this.fileHandler.loggingEnabled = true;
+            });
 
         if (!DEBUG) {
             const shutDown = async (): Promise<void> => {

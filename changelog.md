@@ -1,3 +1,7 @@
+# 1.0.19
+
+- Performance: initial startup copy has no more logging
+
 # 1.0.18
 
 - Hotfix: Switch out dependency that had a cve
